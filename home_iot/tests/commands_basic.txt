@@ -1,0 +1,2 @@
+0#stats#TEMP_SALA
+0#sensors#

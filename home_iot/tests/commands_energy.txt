@@ -1,0 +1,3 @@
+0#actuator#AQUECEDOR ON duration: 40
+0#actuator#AR_CONDICIONADO ON duration: 40
+0#actuator#FORNO ON duration: 40

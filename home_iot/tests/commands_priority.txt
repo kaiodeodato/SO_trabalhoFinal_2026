@@ -1,0 +1,9 @@
+0#add_rule#R1 key: SMOKE_COZ min: 0 max: 10 severity: 1 action: ALARME:ON:100
+0#actuator#VENTILACAO ON duration: 5
+0#actuator#VENTILACAO ON duration: 5
+0#actuator#ILUMINACAO ON duration: 5
+0#actuator#ILUMINACAO ON duration: 5
+0#actuator#VALVULA_AGUA ON duration: 5
+0#actuator#VALVULA_AGUA ON duration: 5
+0#actuator#VENTILACAO ON duration: 5
+0#actuator#ILUMINACAO ON duration: 5

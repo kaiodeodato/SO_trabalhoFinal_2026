@@ -1,0 +1,1 @@
+0#schedule#S1 at: 50 actuator: ILUMINACAO duration: 20

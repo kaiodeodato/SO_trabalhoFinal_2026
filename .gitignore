@@ -1,0 +1,9 @@
+*.o
+home_iot/home_iot
+home_iot/sensor
+home_iot/user_console
+home_iot/logs/
+home_iot/history/
+home_iot/results/
+home_iot/SENSOR_PIPE
+home_iot/COMMAND_PIPE
