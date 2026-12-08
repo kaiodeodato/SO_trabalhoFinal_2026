@@ -25,7 +25,25 @@ while [ "$i" -le 8 ]; do
     i=$((i + 1))
 done
 printf '%s\n' 'COZ_F1#SMOKE_COZ#80' > SENSOR_PIPE
-sleep 1
+
+# O controlador continua parado ate o pedido mtype 1 estar mesmo na fila.
+# ALERT_SENT so prova que o aviso saiu. AUTO_REQ prova o msgsnd do atuador.
+ok=0
+i=0
+while [ "$i" -lt 50 ]; do
+    if grep -q "AUTO_REQ" logs/home_iot_log.txt; then
+        ok=1
+        break
+    fi
+    i=$((i + 1))
+    sleep 0.1
+done
+if [ "$ok" -ne 1 ]; then
+    echo "Teste 2 falhou: o pedido prioritario nao entrou na fila" >&2
+    grep -E "ALARME|VENTILACAO|ALERT|AUTO_REQ" logs/home_iot_log.txt >&2 || true
+    exit 1
+fi
+
 kill -CONT "$apid"
 sleep 1
 

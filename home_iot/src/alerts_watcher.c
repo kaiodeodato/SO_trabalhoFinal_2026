@@ -253,6 +253,8 @@ static void *action_thread(void *arg)
         copy_str(msg.payload, sizeof msg.payload, job.on ? "ON" : "OFF");
         if (msgsnd(g_qid_cmd, &msg, MSG_PAYLOAD_SIZE, 0) == -1) {
             log_event(LOG_ERROR, "ALERTS", "AUTO_ACT", "falha ao pedir atuador");
+        } else {
+            log_event(LOG_INFO, "ALERTS", "AUTO_REQ", job.name);
         }
     }
     return NULL;

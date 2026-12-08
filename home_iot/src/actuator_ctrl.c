@@ -498,6 +498,8 @@ static int drain_urgent(void)
 
 static void *request_thread(void *arg)
 {
+    int looked_again = 0;
+
     (void)arg;
     for (;;) {
         iot_msg_t msg;
@@ -510,10 +512,28 @@ static void *request_thread(void *arg)
             break;
         }
         /*
-         * O msgrcv(-2) escolhe o menor mtype que esta na fila.
-         * Se o nucleo ja tinha reservado um mtype 2, olha-se se
-         * entrou um mtype 1 e trata-se esse primeiro.
+         * O msgrcv(-2) devolve o menor mtype que esta na fila.
+         * No Linux, se a thread ja estava bloqueada, o nucleo pode
+         * entregar um mtype 2 reservado antes de o mtype 1 aparecer.
+         * Devolve-se esse pedido a fila, espera-se um instante e
+         * le-se outra vez. Na segunda leitura o alarme, se ja entrou,
+         * sai primeiro. So se faz isto uma vez, para nao ficar em ciclo.
          */
+        if (msg.mtype != 1 && !looked_again) {
+            struct timespec pause;
+
+            if (drain_urgent()) {
+                break;
+            }
+            if (msgsnd(g_qid_cmd, &msg, (size_t)n, IPC_NOWAIT) == 0) {
+                pause.tv_sec = 0;
+                pause.tv_nsec = 2000000L;
+                nanosleep(&pause, NULL);
+                looked_again = 1;
+                continue;
+            }
+        }
+        looked_again = 0;
         if (msg.mtype != 1 && drain_urgent()) {
             break;
         }
